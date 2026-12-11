@@ -28,9 +28,9 @@ let SUBTEXT_COLOR = '#a8a8a8';
 
 const FONTS = {
     title:   { name: 'NeedForFont', file: 'assets/fonts/need-for-font.regular.ttf', weights: '' },
-    heading: { name: 'Fredoka',     file: '', weights: '400;700' },
+    heading: { name: 'GameOnlineDemoRegular',     file: 'assets/fonts/GameOnlineDemoRegular.ttf', weights: '400;700' },
     body:    { name: 'Nunito',      file: '', weights: '400;700' },
-    button:  { name: 'Fredoka',     file: '', weights: '400;700' },
+    button:  { name: 'SupplyCenter',     file: 'assets/fonts/supply-center.regular.ttf', weights: '400;700' },
 };
 const FALLBACK_FONT = 'Fredoka';
 
@@ -98,7 +98,7 @@ const CARD_DATA = {
     mk('Return by Death', 'assets/images/RETURNBYDEATH.png'), 
     mk('Freeze Time', 'assets/images/FREEZE.png'), 
     mk('Teleport', 'assets/images/TELEPORT.png'),
-    mk('Telekinesis', 'assets/images/TELEKINESIS.png'), 
+    mk('Telekinesis', 'assets/images/TELEKENESIS.png'), 
     mk('Flying', 'assets/images/FLYING.png'), 
     mk('Foresight', 'assets/images/FORESIGHT.png'), 
     mk('Psychometry', 'assets/images/PSYCHOMETRY.png'),
@@ -108,18 +108,18 @@ const CARD_DATA = {
     mk('Emotional Empathy', 'assets/images/EMPATHY.png'),
   ],
   twist: [
-    mk('The narrator lies', null), 
-    mk('Time rewinds', null), 
-    mk('You are the villain', null), 
-    mk('Only one button', null),
-    mk('Permadeath', null), 
-    mk('No words allowed', null), 
-    mk('Gravity flips', null), 
-    mk('Everything is tiny', null),
-    mk('Co-op required', null), 
-    mk('The map keeps changing', null), 
-    mk('Very limited resources', null), 
-    mk('The ending is fake', null),
+    mk('OnlyS peaking the Truth', 'assets/images/TRUTH.png'), 
+    mk('Time Moving', 'assets/images/TIMEMOVING.png'), 
+    mk('A shared Body', 'assets/images/SHAREDBODY.png'), 
+    mk('Constant Motion', 'assets/images/MOTION.png'),
+    mk('Limited Color Palette', 'assets/images/LIMITEDCOLOR.png'), 
+    mk('Hard Loop', 'assets/images/HARDLOOP.png'), 
+    mk('A fragile body', 'assets/images/FRAGILE.png'), 
+    mk('Game lies to you', 'assets/images/GAMELIES.png'),
+    mk('Dead all along', 'assets/images/DEADALONG.png'), 
+    mk('Damaged State', 'assets/images/DAMAGED.png'), 
+    mk('Antagonist', 'assets/images/ANTAGONIST.png'), 
+    mk('Unreliable Memory', 'assets/images/MEMORY.png'),
   ],
 };
 
