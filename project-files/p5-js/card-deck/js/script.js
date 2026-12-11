@@ -46,21 +46,17 @@ let CATEGORIES = [
   { key: 'twist', back: 'assets/images/TWISTBACK.png',   label: 'Twist',   color: '#a413ae', secret: true }, // stays face-down until the twist step
 ];
 
-/**
- * Card shape. CARD_RATIO is height divided by width, so it must match your art.
- * Landscape 4:3 art (like 974 x 728 px) = 0.75. Portrait 5:7 art = 1.4. Square = 1.
- */
+//Card Ratio 4:3 Images
 const CARD_RATIO = 0.75;
 
-/**
- * Cream border around your image (as a fraction of the card size) between the edge of the card
- * and your image. The image is never cropped or stretched. Use 0 for no frame.
- */
+
+// Cream border around card images
+
 const CARD_PADDING = 0.045;
 
-/**
- * Makes a card from a name and an image path (null = blank placeholder).
- */
+
+// Makes a card from a name and an image path (null = blank placeholder).
+
 function mk(name, image) {
   return { name: name, image: image };
 }
@@ -136,11 +132,12 @@ if (location.search.includes('fast')) CONFIG.concept = CONFIG.finalize = CONFIG.
 
 let CREAM = '#f7efdc', INK = '#1d1530', PANEL = '#3a2d63';
 let PLAYER_COLORS = ['#b9210d', '#1f33a6', '#ce269f', '#9918bc'];
+// End screen messages variety
 let CONGRATS = [
   'Great ideas come from wild places. Keep going!',
   'That pitch had real spark.',
   "I'd play that. Seriously.",
-  'Creative, bold, and a little bit weird. Perfect.',
+  'Creative and a little bit weird. Perfect.',
   'A pitch like that deserves a prototype.',
   'Your twist made everyone lean in.',
   'So close! The next round could be yours.',
@@ -150,19 +147,17 @@ let CONGRATS = [
 let CAT = {};
 CATEGORIES.forEach(cat => (CAT[cat.key] = cat));
 
-let u = 10;                       // layout unit, recomputed every frame
+let u = 10; // layout unit, recomputed every frame
 let scene = 'loading', sceneStart = 0, sub = 'pass', transition = null;
-let hot = [], lastClick = 0;      // clickable regions, rebuilt every frame
+let hot = [], lastClick = 0; // clickable regions, rebuilt every frame
 let numPlayers = 1, players = [], cur = 0, decks = {};
 let timerEnd = 0, timerTotal = 1, timerRang = false;
 let fanCat = 0, fanT0 = 0, pick = null, twistT0 = 0, selectedVote = null;
-let activeFonts = {};   // font name in use for each kind of text (filled in at the bottom of this file)
+let activeFonts = {}; // font name in use for each kind of text (4 kinds of text)
 let overlay = null, results = null, backImg = null;
 
 /* SETUP */
-/**
- * Creates the canvas, sets the drawing defaults, loads card images and starts the loading scene.
- */
+// Creates the canvas, sets the drawing defaults, loads card images and starts the loading scene.
 function setup() {
   createCanvas(windowWidth, windowHeight);
   rectMode(CENTER);
@@ -172,14 +167,12 @@ function setup() {
   enterScene('loading');
 }
 
-/**
- * Resizes the canvas whenever the browser window changes size.
- */
+// Resizes the canvas whenever the browser window changes size.
 function windowResized() { resizeCanvas(windowWidth, windowHeight); }
 
-/**
- * Loads the card-back image and every card image listed in the card data. Missing images fall back to placeholders.
- */
+
+// Loads the card-back image and every card image listed in the card data. Missing images fall back to placeholders.
+
 function loadAssets() {
   if (CARD_BACK_IMAGE) loadImage(CARD_BACK_IMAGE, img => (backImg = img), () => (backImg = null));
   CATEGORIES.forEach(cat => {
@@ -190,9 +183,7 @@ function loadAssets() {
   });
 }
 
-/**
- * Builds a freshly shuffled deck for each category.
- */
+// Builds a freshly shuffled deck for each category.
 function shuffleDecks() {
   CATEGORIES.forEach(cat => {
     decks[cat.key] = shuffle(CARD_DATA[cat.key].map((d, i) => ({ cat: cat.key, idx: i, data: d })), true);
@@ -200,17 +191,14 @@ function shuffleDecks() {
 }
 
 /* SCENE HANDLING */
-/**
- * Starts a fade transition to another scene. Optionally runs fn once the scene has switched.
- */
+
+// Starts a fade transition to another scene. Optionally runs fn once the scene has switched.
 function go(to, fn) {
   if (transition) return;
   transition = { to, fn, t0: millis(), switched: false };
 }
 
-/**
- * Switches to a scene right away and resets timers and sub-state as that scene needs.
- */
+// Switches to a scene right away and resets timers and sub-state as that scene needs.
 function enterScene(name, fn) {
   scene = name;
   sceneStart = millis();
@@ -225,9 +213,7 @@ function enterScene(name, fn) {
   if (fn) fn();
 }
 
-/**
- * Draws the fade overlay and performs the scene switch halfway through it.
- */
+// Draws the fade overlay and performs the scene switch halfway through it.
 function updateTransition() {
   if (!transition) return;
   let p = (millis() - transition.t0) / 450;
@@ -243,19 +229,15 @@ function updateTransition() {
   rect(width / 2, height / 2, width, height);
 }
 
-/**
- * Starts a countdown timer of the given number of seconds.
- */
+// Starts a countdown timer of the given number of seconds.
 function setTimer(sec) { timerTotal = sec * 1000; timerEnd = millis() + timerTotal; timerRang = false; }
-/**
- * Returns the milliseconds left on the current timer (never below 0).
- */
+
+// Returns the milliseconds left on the current timer (never below 0).
 function timeLeft() { return max(0, timerEnd - millis()); }
 
 /* MAIN LOOP */
-/**
- * Runs every frame: draws the background and the current scene, then the My cards overlay and any fade.
- */
+
+// Runs every frame: draws the background and the current scene, then the My cards overlay and any fade.
 function draw() {
   u = constrain(height > width ? width / 32 : min(width / 70, height / 38), 8, 34) * (min(width, height) >= 600 ? UI_SCALE_LARGE : UI_SCALE_SMALL);
   hot = [];
@@ -268,6 +250,7 @@ function draw() {
     case 'draw': sceneDraw(); break;
     case 'concept':
       timerScene('Create Your Game',
+        // REMINDER: \n\n seperates text to its on line
         'Use your Genre, Setting and Action cards to come up with a rough game concept.\n\nWrite it on paper and keep it to yourself for now. Go into detail or stay vague, it\u2019s up to you.',
         () => go('share'));
       break;
@@ -297,9 +280,7 @@ function draw() {
   cursor(hot.some(h => h.hit(mouseX, mouseY)) ? HAND : ARROW);
 }
 
-/**
- * Handles a mouse click or screen tap by triggering the topmost clickable region under it.
- */
+// Handles a mouse click or screen tap by triggering the topmost clickable region under it.
 function mousePressed() {
   if (transition || millis() - lastClick < 150) return false;
   lastClick = millis();
@@ -310,25 +291,19 @@ function mousePressed() {
 }
 
 /* UI HELPERS */
-/**
- * Switches to the font for a kind of text: 'title', 'heading', 'body' or 'button'.
- */
+
+// Switches to the font for a kind of text: 'title', 'heading', 'body' or 'button'.
 function useFont(role) {
   textFont(activeFonts[role] || FALLBACK_FONT);
 }
 
-/**
- * Registers a clickable region (a hit test function plus a callback) for this frame.
- */
+// Registers a clickable region (a hit test function plus a callback) for this frame.
 function addHot(hit, fn) { hot.push({ hit, fn }); }
-/**
- * Returns a hit test function for a centered rectangle.
- */
+
+// Returns a hit test function for a centered rectangle.
 function rectHit(cx, cy, w, h) { return (mx, my) => abs(mx - cx) < w / 2 && abs(my - cy) < h / 2; }
 
-/**
- * Counts how many lines a string takes when word-wrapped to a width at a text size.
- */
+// Counts how many lines a string takes when word-wrapped to a width at a text size.
 function countLines(str, w, size) {
   textSize(size);
   let lines = 0;
@@ -343,9 +318,7 @@ function countLines(str, w, size) {
   return lines;
 }
 
-/**
- * Draws centered, word-wrapped text inside a box. Text shrinks automatically if it would not fit.
- */
+// Draws centered, word-wrapped text inside a box. Text shrinks automatically if it would not fit.
 function para(str, cx, cy, w, h, size, col = CREAM, bold = false, role = bold ? 'heading' : 'body') {
   useFont(role);
   noStroke();
@@ -359,9 +332,7 @@ function para(str, cx, cy, w, h, size, col = CREAM, bold = false, role = bold ? 
   text(str, cx, cy, w, h * 1.5);
 }
 
-/**
- * Draws a rounded button and registers it as clickable (unless disabled).
- */
+// Draws a rounded button and registers it as clickable (unless disabled).
 function button(label, cx, cy, onClick, o = {}) {
   let size = o.size || 1.3 * u;
   useFont('button');
@@ -380,35 +351,25 @@ function button(label, cx, cy, onClick, o = {}) {
   if (!o.disabled) addHot(rectHit(cx, cy, w, h), onClick);
 }
 
-/**
- * Draws a scene title and an optional subtitle.
- */
+// Draws a scene title and an optional subtitle.
 function header(title, subtitle) {
   para(title, width / 2, height * 0.09, width * 0.84, height * 0.13, 2.4 * u, CREAM, true);
   if (subtitle) para(subtitle, width / 2, height * 0.17, width * 0.86, height * 0.09, 1.15 * u, SUBTEXT_COLOR);
 }
 
-/**
- * Draws the My cards button that opens the card overlay.
- */
+// Draws the My cards button that opens the card overlay.
 function myCardsButton() {
   button('My cards', width - 6 * u, 2.2 * u, () => { overlay = { tab: min(cur, numPlayers - 1), peek: false }; },
     { size: 1 * u, h: 2.5 * u, w: 9 * u, color: PANEL });
 }
 
-/**
- * Easing function: fast start, slow finish (input and output from 0 to 1).
- */
+// Easing function: fast start, slow finish (input and output from 0 to 1).
 let easeOutCubic = t => 1 - pow(1 - t, 3);
-/**
- * Easing function: slow start and finish, fast middle (input and output from 0 to 1).
- */
+// Easing function: slow start and finish, fast middle (input and output from 0 to 1).
 let easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - pow(-2 * t + 2, 3) / 2);
 
 /* CARDS */
-/**
- * Runs fn with drawing clipped to a rounded rectangle of the given size.
- */
+// Runs fn with drawing clipped to a rounded rectangle of the given size.
 function clipRound(w, h, r, fn) {
   let ctx = drawingContext;
   ctx.save();
@@ -419,9 +380,7 @@ function clipRound(w, h, r, fn) {
   ctx.restore();
 }
 
-/**
- * Sets up the position, rotation, scale, alpha and shadow for a card, then calls fn to paint it.
- */
+// Sets up the position, rotation, scale, alpha and shadow for a card, then calls fn to paint it.
 function placeCard(cx, cy, w, o, fn) {
   let h = w * CARD_RATIO, ga = drawingContext.globalAlpha;
   drawingContext.globalAlpha = ga * (o.alpha === undefined ? 1 : o.alpha);
@@ -438,18 +397,13 @@ function placeCard(cx, cy, w, o, fn) {
   drawingContext.globalAlpha = ga;
 }
 
-/**
- * Finds the back image for a deck by its color: the deck's own image first, then the shared one.
- */
+// Finds the back image for a deck by its color: the deck's own image first, then the shared one.
 function backFor(tint) {
   let cat = CATEGORIES.find(k => k.color === tint);
   return (cat && cat.backImg) || backImg;
 }
 
-/**
- * Paints a full-card image: a thin cream border with the image filling the rest.
- * The image is scaled to fit without cropping or stretching (match CARD_RATIO to your art).
- */
+// Paints a full-card image (cream border)
 function paintImage(img, w, h) {
   let r = w * 0.05, px = w * CARD_PADDING, py = h * CARD_PADDING;
   noStroke(); fill(CREAM); rect(0, 0, w, h, r);
@@ -458,9 +412,7 @@ function paintImage(img, w, h) {
   noFill(); stroke(247, 239, 220, 200); strokeWeight(w * 0.008); rect(0, 0, w, h, r);
 }
 
-/**
- * Paints the back of a card: your image if there is one, otherwise a blank dark placeholder.
- */
+// Paints the back of a card: your image if there is one, otherwise a blank dark placeholder.
 function paintBack(w, h, tint) {
   let bi = backFor(tint), r = w * 0.05;
   if (bi) {
@@ -473,9 +425,7 @@ function paintBack(w, h, tint) {
   noFill(); stroke(247, 239, 220, 200); strokeWeight(h * 0.012); rect(0, 0, w, h, r);
 }
 
-/**
- * Paints the front of a card: your image if there is one, otherwise a blank colored placeholder.
- */
+// Paints the front of a card: your image if there is one, otherwise a blank colored placeholder.
 function paintFace(card, w, h) {
   let cat = CAT[card.cat], d = card.data, r = w * 0.05;
   if (d.img) {
@@ -488,43 +438,31 @@ function paintFace(card, w, h) {
   noFill(); stroke(247, 239, 220, 200); strokeWeight(h * 0.012); rect(0, 0, w, h, r);
 }
 
-/**
- * Draws a face-down card.
- */
+// Draws a face-down card.
 function cardBack(cx, cy, w, o = {}) { placeCard(cx, cy, w, o, (W, H) => paintBack(W, H, o.tint || '#f6b73c')); }
-/**
- * Draws a face-up card.
- */
+// Draws a face-up card.
 function cardFace(card, cx, cy, w, o = {}) { placeCard(cx, cy, w, o, (W, H) => paintFace(card, W, H)); }
-/**
- * Draws a card mid-flip. f goes from 0 (back showing) to 1 (front showing).
- */
+// Draws a card mid-flip. f goes from 0 (back showing) to 1 (front showing).
 function flipCard(card, cx, cy, w, f, o = {}) {
   let sx = max(0.001, abs(cos(f * PI)));
   let oo = { ...o, sx };
   if (f >= 0.5) cardFace(card, cx, cy, w, oo); else cardBack(cx, cy, w, { ...oo, tint: CAT[card.cat].color });
 }
 
-/**
- * Returns true if the point is inside a (possibly rotated) card.
- */
+// Returns true if the point is inside a (possibly rotated) card.
 function inCard(mx, my, s, cw) {
   let dx = mx - s.x, dy = my - s.y;
   let lx = dx * cos(s.ang) + dy * sin(s.ang), ly = -dx * sin(s.ang) + dy * cos(s.ang);
   return abs(lx) < cw / 2 && abs(ly) < cw * CARD_RATIO / 2;
 }
 
-/* Positions of the four decks: a row on wide screens, 2x2 on tall ones */
-/**
- * Returns the width of the large card used on the reveal and twist screens.
- */
+// Positions of the four decks: a row on wide screens, 2x2 on tall ones */
+// Returns the width of the large card used on the reveal and twist screens.
 function bigCardWidth() {
   return min(height * 0.68, width * 0.82);
 }
 
-/**
- * Returns the positions of the four decks: a row on wide screens, a 2x2 grid on tall ones.
- */
+// Returns the positions of the four decks: a row on wide screens, a 2x2 grid on tall ones.
 function deckLayout() {
   if (width > height * 1.05) {
     let w = min(width * 0.22, height * 0.4);
@@ -535,9 +473,7 @@ function deckLayout() {
 }
 
 /* LOADING */
-/**
- * Intro scene: the decks shuffle with a riffle animation until the player presses Play.
- */
+// Intro scene: the decks shuffle with an animation until the player presses Play.
 function sceneLoading() {
   let t = millis() - sceneStart;
   let portrait = height > width;
@@ -554,9 +490,7 @@ function sceneLoading() {
 }
 
 /* SETUP */
-/**
- * Setup scene: the title and the choice of how many players (1 to 4).
- */
+// Setup scene: the title and the choice of how many players (1 to 4).
 function sceneSetup() {
   para('Missing Assets', width / 2, height * 0.14, width * 0.9, height * 0.15, 3.6 * u, CREAM, true, 'title');
   para('Pick your cards, come up with a game idea, share it with your friends, and vote for the best one. It is recommended to pass the same device around.',
@@ -578,9 +512,7 @@ function sceneSetup() {
 }
 
 /* PASS SCREEN */
-/**
- * Shows a "pass the device to this player" screen with a ready button.
- */
+// Shows a "pass the device to this player" screen with a ready button.
 function passScreen(i, ready, note) {
   let col = PLAYER_COLORS[i], r = min(width, height) * 0.15;
   noStroke(); fill(col); circle(width / 2, height * 0.3, r * 2);
@@ -593,9 +525,8 @@ function passScreen(i, ready, note) {
 }
 
 /* DRAW SCENE */
-/**
- * Draw scene: each player in turn draws one card from each deck.
- */
+// Draw scene: each player in turn draws one card from each deck.
+
 function sceneDraw() {
   if (sub === 'pass') {
     passScreen(cur, () => { sub = 'decks'; });
@@ -609,9 +540,7 @@ function sceneDraw() {
   if (sub === 'reveal') drawReveal();
 }
 
-/**
- * Draws the four face-down decks and makes the undrawn ones clickable.
- */
+// Draws the four face-down decks and makes the undrawn ones clickable.
 function drawDecks() {
   let L = deckLayout();
   CATEGORIES.forEach((cat, i) => {
@@ -625,9 +554,7 @@ function drawDecks() {
   });
 }
 
-/**
- * Works out where n cards sit when a deck spreads out (an arc on wide screens, a grid on tall ones).
- */
+// Works out where n cards sit when a deck spreads out (an arc on wide screens, a grid on tall ones).
 function fanSlots(n) {
   let slots = [];
   let cw;
@@ -645,9 +572,7 @@ function fanSlots(n) {
   return { slots, cw };
 }
 
-/**
- * Draws a deck spread out so the player can pick a card.
- */
+// Draws a deck spread out so the player can pick a card.
 function drawFan() {
   let cat = CATEGORIES[fanCat], deck = decks[cat.key];
   noStroke(); fill(0, 0, 0, 225); rect(width / 2, height / 2, width, height);
@@ -668,9 +593,7 @@ function drawFan() {
   button('Back', width / 2, height * 0.92, () => { sub = 'decks'; }, { color: PANEL });
 }
 
-/**
- * Takes the chosen card out of its deck, adds it to the player's hand and starts the reveal.
- */
+// Takes the chosen card out of its deck, adds it to the player's hand and starts the reveal.
 function choose(i, s, cw) {
   let cat = CATEGORIES[fanCat];
   let card = decks[cat.key].splice(i, 1)[0];
@@ -679,9 +602,7 @@ function choose(i, s, cw) {
   sub = 'reveal';
 }
 
-/**
- * Animates the chosen card flying to the center and flipping over. The twist stays face-down.
- */
+// Animates the chosen card flying to the center and flipping over. The twist stays face-down.
 function drawReveal() {
   noStroke(); fill(0, 0, 0, 240); rect(width / 2, height / 2, width, height);
   let k = pick, cat = k.cat, t = (millis() - k.t0) / 1500;
@@ -706,9 +627,7 @@ function drawReveal() {
   }
 }
 
-/**
- * Shows the player's drawn cards before the device is passed on.
- */
+// Shows the player's drawn cards before the device is passed on.
 function drawSummary() {
   header(`Player ${cur + 1}\u2019s hand`, 'Write your genre, setting and action on paper. The twist stays secret.');
   let L = deckLayout();
@@ -723,9 +642,7 @@ function drawSummary() {
 }
 
 /* TIMERS */
-/**
- * Draws the countdown ring and the time remaining.
- */
+// Draws the countdown ring and the time remaining.
 function drawTimer(cx, cy, r) {
   let left = timeLeft(), frac = left / timerTotal;
   noFill(); stroke(255, 255, 255, 40); strokeWeight(r * 0.14); circle(cx, cy, r * 2);
@@ -742,9 +659,7 @@ function drawTimer(cx, cy, r) {
   }
 }
 
-/**
- * Template for the timed scenes: title, instructions, timer and a Skip/Next button.
- */
+// Template for the timed scenes: title, instructions, timer and a Skip/Next button.
 function timerScene(title, body, nextFn) {
   header(title);
   para(body, width / 2, height * 0.33, width * 0.86, height * 0.24, 1.35 * u);
@@ -754,9 +669,7 @@ function timerScene(title, body, nextFn) {
   myCardsButton();
 }
 
-/**
- * Moves to the next presenter, or to voting (or the results if playing solo).
- */
+// Moves to the next presenter, or to voting (or the results if playing solo).
 function nextPresenter() {
   if (cur < numPlayers - 1) go('present', () => { cur++; });
   else if (numPlayers > 1) go('vote', () => { cur = 0; });
@@ -764,9 +677,7 @@ function nextPresenter() {
 }
 
 /* TWIST */
-/**
- * Twist scene: each player privately reveals their secret twist card.
- */
+// Twist scene: each player privately reveals their secret twist card.
 function sceneTwist() {
   let cat = CAT.twist;
   if (sub === 'pass') {
@@ -791,9 +702,7 @@ function sceneTwist() {
 }
 
 /* VOTE */
-/**
- * Vote scene: each player picks their favorite pitch (not their own).
- */
+// Vote scene: each player picks their favorite pitch (not their own).
 function sceneVote() {
   if (sub === 'pass') {
     passScreen(cur, () => { sub = 'choose'; selectedVote = null; }, 'Time to vote. Pick your favorite pitch (not your own).');
@@ -813,9 +722,7 @@ function sceneVote() {
 }
 
 /* RESULTS */
-/**
- * Counts the votes, finds the winner(s) and picks congrats messages.
- */
+// Counts the votes, finds the winner(s) and picks congrats messages.
 function buildResults() {
   if (numPlayers === 1) { results = { solo: true }; return; }
   let top = max(players.map(p => p.votes));
@@ -825,9 +732,7 @@ function buildResults() {
   results = { solo: false, winners, others, top };
 }
 
-/**
- * Results scene: the winner screen, congrats messages for everyone else and the End game button.
- */
+// Results scene: the winner screen, congrats messages for everyone else and the End game button.
 function sceneResults() {
   if (results.solo) {
     para('Pitch complete!', width / 2, height * 0.22, width * 0.9, height * 0.12, 3 * u, CREAM, true);
@@ -851,9 +756,7 @@ function sceneResults() {
 }
 
 /* "MY CARDS" PANEL */
-/**
- * Draws the My cards panel where players can look at their cards (twists are tap-to-peek).
- */
+// Draws the My cards panel where players can look at their cards (twists are tap-to-peek).
 function drawOverlay() {
   hot = [];
   noStroke(); fill(0, 0, 0, 245); rect(width / 2, height / 2, width, height);
@@ -878,10 +781,9 @@ function drawOverlay() {
 }
 
 /* BOOTSTRAP (page styles, fonts and p5) */
-/**
- * Runs once when the file loads. Adds the page CSS, loads the fonts, and loads p5.js
- * if your index.html has not already done it.
- */
+// Runs once when the file loads. Adds the page CSS, loads the fonts, and loads p5.js.
+// (If your index.html has not already done it.)
+
 (function () {
   // page style: no scrolling, black background
   let style = document.createElement('style');
@@ -937,6 +839,7 @@ function drawOverlay() {
   let fontsReady = Promise.all(Object.keys(FONTS).map(loadFont));
 
   // Only load p5 here if index.html has not already loaded it.
+  // Just in case the user is running this from a local file and doesn't have p5.js installed.
   if (typeof p5 === 'undefined' && !document.querySelector('script[src*="p5"]')) {
     let s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js';
