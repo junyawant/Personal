@@ -35,15 +35,14 @@ const FONTS = {
 const FALLBACK_FONT = 'Fredoka';
 
 // Optional: one shared card-back image for all decks (or null).
-let CARD_BACK_IMAGE = null; // <-- BACK IMAGE FOR ALL DECKS, e.g. 'assets/images/card-back.png'
+let CARD_BACK_IMAGE = null; // <-- BACK IMAGE FOR ALL DECKS
 
-// back: <-- BACK IMAGE FOR JUST THAT DECK, e.g. 'assets/images/genre/back.png'.
 // If null, CARD_BACK_IMAGE is used, and if that is null too a placeholder back is drawn.
 let CATEGORIES = [
-  { key: 'genre', back: null,   label: 'Genre',   color: '#f6b73c' },
-  { key: 'setting', back: null, label: 'Setting', color: '#1fa6a0' },
-  { key: 'action', back: null,  label: 'Action',  color: '#3348d1' },
-  { key: 'twist', back: null,   label: 'Twist',   color: '#8a5cf5', secret: true }, // stays face-down until the twist step
+  { key: 'genre', back: 'assets/images/GENREBACK.png',   label: 'Genre',   color: '#f6b73c' },
+  { key: 'setting', back: 'assets/images/SETTINGBACK.png', label: 'Setting', color: '#1fa6a0' },
+  { key: 'action', back: 'assets/images/ACTIONBACK.png',  label: 'Action',  color: '#3348d1' },
+  { key: 'twist', back: 'assets/images/TWISTBACK.png',   label: 'Twist',   color: '#8a5cf5', secret: true }, // stays face-down until the twist step
 ];
 
 /**
@@ -67,24 +66,60 @@ function mk(name, image) {
 
 const CARD_DATA = {
   genre: [
-    mk('Horror', null), mk('Puzzle', null), mk('Platformer', null), mk('Roguelike', null),
-    mk('Racing', null), mk('Strategy', null), mk('Rhythm', null), mk('Survival', null),
-    mk('Visual novel', null), mk('Fighting', null), mk('Simulation', null), mk('Party game', null),
+    mk('Horror', 'assets/images/HORROR.png'), 
+    mk('Puzzle', 'assets/images/PUZZLE.png'), 
+    mk('RPG', 'assets/images/RPG.png'), 
+    mk('OpenWorld', 'assets/images/OPENWORLD.png'),
+    mk('Romance', 'assets/images/ROMANCE.png'), 
+    mk('Strategy', 'assets/images/STRAT.png'), 
+    mk('Shooter', 'assets/images/SHOOTER.png'), 
+    mk('Survival', 'assets/images/SURVIVAL.png'),
+    mk('Visual novel', 'assets/images/NOVEL.png'), 
+    mk('Fantasy', 'assets/images/FANTASY.png'), 
+    mk('Simulation', 'assets/images/SIM.png'), 
+    mk('Adventure', 'assets/images/ADVENTURE.png'),
   ],
   setting: [
-    mk('Haunted library', null), mk('Deep ocean', null), mk('Space station', null), mk('Medieval village', null),
-    mk('Cyberpunk city', null), mk('Desert wasteland', null), mk('Candy kingdom', null), mk('Underground bunker', null),
-    mk('Floating islands', null), mk('Tiny backyard', null), mk('Abandoned theme park', null), mk('Jungle ruins', null),
+    mk('Haunted library', null), 
+    mk('Deep ocean', null), 
+    mk('Space station', null), 
+    mk('Medieval village', null),
+    mk('Cyberpunk city', null), 
+    mk('Desert wasteland', null), 
+    mk('Candy kingdom', null), 
+    mk('Underground bunker', null),
+    mk('Floating islands', null), 
+    mk('Tiny backyard', null), 
+    mk('Abandoned theme park', null), 
+    mk('Jungle ruins', null),
   ],
   action: [
-    mk('Collect', null), mk('Escape', null), mk('Build', null), mk('Sneak', null),
-    mk('Trade', null), mk('Cook', null), mk('Explore', null), mk('Defend', null),
-    mk('Race', null), mk('Solve', null), mk('Rescue', null), mk('Negotiate', null),
+    mk('Collect', null), 
+    mk('Escape', null), 
+    mk('Build', null), 
+    mk('Sneak', null),
+    mk('Trade', null), 
+    mk('Cook', null), 
+    mk('Explore', null), 
+    mk('Defend', null),
+    mk('Race', null), 
+    mk('Solve', null), 
+    mk('Rescue', null), 
+    mk('Negotiate', null),
   ],
   twist: [
-    mk('The narrator lies', null), mk('Time rewinds', null), mk('You are the villain', null), mk('Only one button', null),
-    mk('Permadeath', null), mk('No words allowed', null), mk('Gravity flips', null), mk('Everything is tiny', null),
-    mk('Co-op required', null), mk('The map keeps changing', null), mk('Very limited resources', null), mk('The ending is fake', null),
+    mk('The narrator lies', null), 
+    mk('Time rewinds', null), 
+    mk('You are the villain', null), 
+    mk('Only one button', null),
+    mk('Permadeath', null), 
+    mk('No words allowed', null), 
+    mk('Gravity flips', null), 
+    mk('Everything is tiny', null),
+    mk('Co-op required', null), 
+    mk('The map keeps changing', null), 
+    mk('Very limited resources', null), 
+    mk('The ending is fake', null),
   ],
 };
 
