@@ -1,23 +1,25 @@
-# TITLE OF PROJECT
+---
+---
 
-AUTHOR NAME
+# Missing Assets
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+A project by Erica Galvez
+
+[View this project online](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+Missing Assets is a card deck project dedicated to help game developers brainstorm ideas for different game concepts! It can be played solo, or with up to 4 players.
+
+## How it Works
+- Navigate around the space using your mouse
+- Pick your cards
+- Brainstorm a rough pitch
+- Share your ideas! (if playing with a group of people)
+- Vote for the best one! (if playing with a group of people)
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
-
-## License
-
-This bit could include the license you want to apply to your work. For example:
-
-> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+> - This project uses free downloadable models from [Sketchfab](https://sketchfab.com/feed)
+> - This project uses fonts from [1001foonts](https://www.1001fonts.com)
