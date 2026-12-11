@@ -7,7 +7,8 @@ A project by Erica Galvez
 
 ![Screenshot from Canva](/main-page/missingassets.png)
 
-[View this project online](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
+1. [View this project online](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
+2. [View Code for this project here](https://github.com/junyawant/Personal/blob/main/project-files/p5-js/card-deck/js/script.js)
 
 ## Description
 
