@@ -1,48 +1,49 @@
 /**
  * Missing Assets
  * Erica Galvez
-
+ * 
+ * This is a card deck project for 214. 
+ * Create, generate, and share game ideas with your friends. 
  *
- * Add ?fast to the page URL to make every timer 10 seconds while testing.
+ * For myself: Add ?fast to the page URL to make every timer 10 seconds while testing.
  */
 
 "use strict";
 
-/* ================= APPEARANCE SETTINGS ================= */
+/* APPEARANCE SETTINGS */
 
-// Text and button size. The UI scales up on large screens (PC) and down on small ones (phone).
+// Text and button size. 
+// The UI scales up on large screens (PC) and down on small ones (phone).
 let UI_SCALE_LARGE = 1.2;
 let UI_SCALE_SMALL = 1.05;
 
 // Makes every piece of text bold.
 let ALWAYS_BOLD = true;
 
-// Color of the smaller grey/red text (subtitles and hints).
-// Grey: '#a8a8a8'   Red: '#e04b3a'
 let SUBTEXT_COLOR = '#a8a8a8';
 
 /**
- * FONTS. Each kind of text has its own font:
+ * FONTS
+ * Each kind of text has its own font
  * If a font file can't be found, the game uses FALLBACK_FONT instead.
  */
 
 const FONTS = {
     title:   { name: 'NeedForFont', file: 'assets/fonts/need-for-font.regular.ttf', weights: '' },
-    heading: { name: 'GameOnlineDemoRegular',     file: 'assets/fonts/GameOnlineDemoRegular.ttf', weights: '400;700' },
-    body:    { name: 'Nunito',      file: '', weights: '400;700' },
+    heading: { name: 'NeedForFont',     file: 'assets/fonts/need-for-font.regular.ttf', weights: '400;700' },
+    body:    { name: 'Sonata',      file: 'assets/fonts/SONATA.ttf', weights: '400;700' },
     button:  { name: 'SupplyCenter',     file: 'assets/fonts/supply-center.regular.ttf', weights: '400;700' },
 };
-const FALLBACK_FONT = 'Fredoka';
+const FALLBACK_FONT = 'Fredoka'; //just incase
 
-// Optional: one shared card-back image for all decks (or null).
 let CARD_BACK_IMAGE = null; // <-- BACK IMAGE FOR ALL DECKS
 
 // If null, CARD_BACK_IMAGE is used, and if that is null too a placeholder back is drawn.
 let CATEGORIES = [
-  { key: 'genre', back: 'assets/images/GENREBACK.png',   label: 'Genre',   color: '#f6b73c' },
-  { key: 'setting', back: 'assets/images/SETTINGBACK.png', label: 'Setting', color: '#1fa6a0' },
+  { key: 'genre', back: 'assets/images/GENREBACK.png',   label: 'Genre',   color: '#f6e73c' },
+  { key: 'setting', back: 'assets/images/SETTINGBACK.png', label: 'Setting', color: '#1fa675' },
   { key: 'action', back: 'assets/images/ACTIONBACK.png',  label: 'Action',  color: '#3348d1' },
-  { key: 'twist', back: 'assets/images/TWISTBACK.png',   label: 'Twist',   color: '#8a5cf5', secret: true }, // stays face-down until the twist step
+  { key: 'twist', back: 'assets/images/TWISTBACK.png',   label: 'Twist',   color: '#a413ae', secret: true }, // stays face-down until the twist step
 ];
 
 /**
@@ -123,7 +124,7 @@ const CARD_DATA = {
   ],
 };
 
-/* ================= GAME ================= */
+/* GAME */
 
 let CONFIG = {
   concept: 7 * 60,   // seconds: rough concept (5–10 min range)
@@ -134,7 +135,7 @@ let CONFIG = {
 if (location.search.includes('fast')) CONFIG.concept = CONFIG.finalize = CONFIG.present = 10;
 
 let CREAM = '#f7efdc', INK = '#1d1530', PANEL = '#3a2d63';
-let PLAYER_COLORS = ['#f0553f', '#1fa6a0', '#f6b73c', '#8a5cf5'];
+let PLAYER_COLORS = ['#b9210d', '#1f33a6', '#ce269f', '#9918bc'];
 let CONGRATS = [
   'Great ideas come from wild places. Keep going!',
   'That pitch had real spark.',
@@ -158,7 +159,7 @@ let fanCat = 0, fanT0 = 0, pick = null, twistT0 = 0, selectedVote = null;
 let activeFonts = {};   // font name in use for each kind of text (filled in at the bottom of this file)
 let overlay = null, results = null, backImg = null;
 
-/* ---------------------------------------------------------- setup */
+/* SETUP */
 /**
  * Creates the canvas, sets the drawing defaults, loads card images and starts the loading scene.
  */
@@ -198,7 +199,7 @@ function shuffleDecks() {
   });
 }
 
-/* ------------------------------------------------ scene handling */
+/* SCENE HANDLING */
 /**
  * Starts a fade transition to another scene. Optionally runs fn once the scene has switched.
  */
@@ -251,7 +252,7 @@ function setTimer(sec) { timerTotal = sec * 1000; timerEnd = millis() + timerTot
  */
 function timeLeft() { return max(0, timerEnd - millis()); }
 
-/* ------------------------------------------------------- main loop */
+/* MAIN LOOP */
 /**
  * Runs every frame: draws the background and the current scene, then the My cards overlay and any fade.
  */
@@ -266,13 +267,13 @@ function draw() {
     case 'setup': sceneSetup(); break;
     case 'draw': sceneDraw(); break;
     case 'concept':
-      timerScene('Create your game concept',
+      timerScene('Create Your Game',
         'Use your Genre, Setting and Action cards to come up with a rough game concept.\n\nWrite it on paper and keep it to yourself for now. Go into detail or stay vague, it\u2019s up to you.',
         () => go('share'));
       break;
     case 'share':
       header('Share your ideas');
-      para('Take turns telling the group your rough concept out loud.\n\nNo twists yet, just the idea so far.', width / 2, height * 0.45, width * 0.84, height * 0.3, 1.5 * u);
+      para('Take turns telling the group your rough concept out loud.\n\nNo twists yet, just the idea so far. \n\nOnly click next once everyone has shared.', width / 2, height * 0.45, width * 0.84, height * 0.3, 1.5 * u);
       button('Next', width / 2, height * 0.85, () => go('twist', () => { cur = 0; }));
       myCardsButton();
       break;
@@ -308,7 +309,7 @@ function mousePressed() {
   return false;
 }
 
-/* ------------------------------------------------------ UI helpers */
+/* UI HELPERS */
 /**
  * Switches to the font for a kind of text: 'title', 'heading', 'body' or 'button'.
  */
@@ -367,7 +368,7 @@ function button(label, cx, cy, onClick, o = {}) {
   textStyle(BOLD); textSize(size);
   let w = o.w || min(max(textWidth(label) + 3.2 * u, 10 * u), width * 0.92);
   let h = o.h || 3.4 * u;
-  let col = o.color || '#f0553f';
+  let col = o.color || '#bd2510';
   noStroke();
   fill(0, 0, 0, 70);
   rect(cx, cy + h * 0.1, w, h, h / 2);
@@ -404,7 +405,7 @@ let easeOutCubic = t => 1 - pow(1 - t, 3);
  */
 let easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - pow(-2 * t + 2, 3) / 2);
 
-/* ------------------------------------------------------------ cards */
+/* CARDS */
 /**
  * Runs fn with drawing clipped to a rounded rectangle of the given size.
  */
@@ -533,14 +534,14 @@ function deckLayout() {
   return [0, 1, 2, 3].map(i => ({ x: width * (0.27 + 0.46 * (i % 2)), y: height * (0.37 + 0.25 * floor(i / 2)), w }));
 }
 
-/* ----------------------------------------------------------- loading */
+/* LOADING */
 /**
  * Intro scene: the decks shuffle with a riffle animation until the player presses Play.
  */
 function sceneLoading() {
   let t = millis() - sceneStart;
   let portrait = height > width;
-  para('Missing Assets', width / 2, height * (portrait ? 0.1 : 0.15), width * 0.9, height * 0.15, 3.6 * u, CREAM, true, 'title');
+  para('MISSING ASSETS', width / 2, height * (portrait ? 0.1 : 0.15), width * 0.9, height * 0.15, 3.6 * u, CREAM, true, 'title');
   para('Shuffling the cards\u2026', width / 2, height * (portrait ? 0.16 : 0.24), width * 0.9, height * 0.06, 1.3 * u, SUBTEXT_COLOR);
   deckLayout().forEach((L, i) => {
     for (let k = 0; k < 5; k++) {
@@ -549,16 +550,16 @@ function sceneLoading() {
         { tint: CATEGORIES[i].color, angle: sin(ph) * 0.12 * (k % 2 ? 1 : -1) });
     }
   });
-  button('Play', width / 2, height * 0.9, () => go('setup'), { color: '#f0553f' });
+  button('Play', width / 2, height * 0.9, () => go('setup'), { color: '#bd2510' });
 }
 
-/* ------------------------------------------------------------- setup */
+/* SETUP */
 /**
  * Setup scene: the title and the choice of how many players (1 to 4).
  */
 function sceneSetup() {
   para('Missing Assets', width / 2, height * 0.14, width * 0.9, height * 0.15, 3.6 * u, CREAM, true, 'title');
-  para('Draw cards, invent a game, pitch it to your friends, and vote for the best one. Pass the device around the table.',
+  para('Pick your cards, come up with a game idea, share it with your friends, and vote for the best one. It is recommended to pass the same device around.',
     width / 2, height * 0.28, width * 0.8, height * 0.16, 1.3 * u, SUBTEXT_COLOR);
   para('How many players?', width / 2, height * 0.45, width * 0.8, height * 0.08, 1.7 * u, CREAM, true);
   let d = min(width * 0.2, height * 0.2, 11 * u), r = d * 0.4;   // sized by width AND height so nothing overlaps
@@ -573,10 +574,10 @@ function sceneSetup() {
   button('Start game', width / 2, height * 0.85, () => go('draw', () => {
     players = Array.from({ length: numPlayers }, () => ({ hand: {}, twistSeen: false, votes: 0 }));
     cur = 0;
-  }), { color: '#f0553f' });
+  }), { color: '#bd2510' });
 }
 
-/* ------------------------------------------------------ pass screen */
+/* PASS SCREEN */
 /**
  * Shows a "pass the device to this player" screen with a ready button.
  */
@@ -591,7 +592,7 @@ function passScreen(i, ready, note) {
   button("I\u2019m ready", width / 2, height * 0.84, ready, { color: col, text: i === 2 ? INK : CREAM });
 }
 
-/* -------------------------------------------------------- draw scene */
+/* DRAW SCENE */
 /**
  * Draw scene: each player in turn draws one card from each deck.
  */
@@ -696,7 +697,7 @@ function drawReveal() {
   if (t > 0.8) {
     let ty = fy + fw * CARD_RATIO / 2 + 3.2 * u;
     if (cat.secret) {
-      para('A secret twist. You\u2019ll reveal it later, so don\u2019t peek yet.', width / 2, ty, width * 0.84, 5 * u, 1.4 * u, CREAM);
+      para('A secret twist. You\u2019ll see what it is later, so don\u2019t peek yet.', width / 2, ty, width * 0.84, 5 * u, 1.4 * u, CREAM);
     }
     button('Keep card', width / 2, height * 0.92, () => {
       pick = null;
@@ -721,7 +722,7 @@ function drawSummary() {
   });
 }
 
-/* ---------------------------------------------------------- timers */
+/* TIMERS */
 /**
  * Draws the countdown ring and the time remaining.
  */
@@ -762,7 +763,7 @@ function nextPresenter() {
   else go('results');
 }
 
-/* ------------------------------------------------------------ twist */
+/* TWIST */
 /**
  * Twist scene: each player privately reveals their secret twist card.
  */
@@ -789,7 +790,7 @@ function sceneTwist() {
   }
 }
 
-/* ------------------------------------------------------------- vote */
+/* VOTE */
 /**
  * Vote scene: each player picks their favorite pitch (not their own).
  */
@@ -811,7 +812,7 @@ function sceneVote() {
   }, { disabled: selectedVote === null, color: selectedVote === null ? '#4a3f6e' : '#f0553f', text: selectedVote === null ? '#8c80b5' : CREAM });
 }
 
-/* ---------------------------------------------------------- results */
+/* RESULTS */
 /**
  * Counts the votes, finds the winner(s) and picks congrats messages.
  */
@@ -849,17 +850,17 @@ function sceneResults() {
   button('End game', width / 2, height * 0.91, () => go('loading'), { color: '#f0553f',  });
 }
 
-/* ------------------------------------------------- "My cards" panel */
+/* "MY CARDS" PANEL */
 /**
  * Draws the My cards panel where players can look at their cards (twists are tap-to-peek).
  */
 function drawOverlay() {
   hot = [];
   noStroke(); fill(0, 0, 0, 245); rect(width / 2, height / 2, width, height);
-  para('Player cards', width / 2, height * 0.06, width * 0.8, height * 0.08, 2 * u, CREAM, true);
+  para('Player cards', width / 2, height * 0.08, width * 0.8, height * 0.08, 2 * u, CREAM, true);
   for (let i = 0; i < numPlayers; i++) {
     let x = width / 2 + (i - (numPlayers - 1) / 2) * 8 * u;
-    button(`P${i + 1}`, x, height * 0.135, () => { overlay.tab = i; overlay.peek = false; },
+    button(`P${i + 1}`, x, height * 0.21, () => { overlay.tab = i; overlay.peek = false; },
       { w: 6.5 * u, h: 3 * u, size: 1.2 * u, color: i === overlay.tab ? PLAYER_COLORS[i] : PANEL, text: i === overlay.tab && i === 2 ? INK : CREAM });
   }
   let p = players[overlay.tab], L = deckLayout();
@@ -872,11 +873,11 @@ function drawOverlay() {
     } else cardFace(card, x, y, w);
   });
   para(p.twistSeen ? 'Tap the twist card to peek. Only its owner should look.' : 'Twists are revealed after everyone has shared their idea.',
-    width / 2, height * 0.875, width * 0.9, height * 0.05, 1 * u, SUBTEXT_COLOR);
-  button('Close', width / 2, height * 0.94, () => { overlay = null; }, { color: '#f0553f' });
+    width / 2, height * 0.78, width * 0.9, height * 0.05, 1 * u, SUBTEXT_COLOR);
+  button('Close', width / 2, height * 0.9, () => { overlay = null; }, { color: '#f0553f' });
 }
 
-/* ================= BOOTSTRAP (page styles, fonts and p5) ================= */
+/* BOOTSTRAP (page styles, fonts and p5) */
 /**
  * Runs once when the file loads. Adds the page CSS, loads the fonts, and loads p5.js
  * if your index.html has not already done it.
