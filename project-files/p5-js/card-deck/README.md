@@ -9,6 +9,7 @@ A project by Erica Galvez
 
 1. [View this project online](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
 2. [View Code for this project here](https://github.com/junyawant/Personal/blob/main/project-files/p5-js/card-deck/js/script.js)
+3. [View Slideshow Presentation Here](https://canva.link/asztzf72f45y5dk)
 
 ## Description
 
