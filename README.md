@@ -5,7 +5,8 @@
 ### P5 JavaScript Coding
 
 #### For 214
-## [Missing Assets]
+## Missing Assets
+![Screenshot from Canva](/main-page/missingassets.png)
 > - [View Card Deck Assignment Information](./project-files/p5-js/card-deck/README.md)
 > - [Play Missing Assets Here](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
 > - [View Code for this project here](https://github.com/junyawant/Personal/blob/main/project-files/p5-js/card-deck/js/script.js)

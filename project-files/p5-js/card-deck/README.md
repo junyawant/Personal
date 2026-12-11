@@ -5,6 +5,8 @@
 
 A project by Erica Galvez
 
+![Screenshot from Canva](/main-page/missingassets.png)
+
 [View this project online](https://junyawant.github.io/Personal/project-files/p5-js/card-deck/)
 
 ## Description
