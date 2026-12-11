@@ -1,6 +1,7 @@
 /**
  * Missing Assets
  * Erica Galvez
+
  *
  * Add ?fast to the page URL to make every timer 10 seconds while testing.
  */
@@ -39,9 +40,9 @@ let CARD_BACK_IMAGE = null; // <-- BACK IMAGE FOR ALL DECKS, e.g. 'assets/images
 // back: <-- BACK IMAGE FOR JUST THAT DECK, e.g. 'assets/images/genre/back.png'.
 // If null, CARD_BACK_IMAGE is used, and if that is null too a placeholder back is drawn.
 let CATEGORIES = [
-  { key: 'genre', back: null,   label: 'Genre',   color: '#f0553f' },
+  { key: 'genre', back: null,   label: 'Genre',   color: '#f6b73c' },
   { key: 'setting', back: null, label: 'Setting', color: '#1fa6a0' },
-  { key: 'action', back: null,  label: 'Action',  color: '#f6b73c' },
+  { key: 'action', back: null,  label: 'Action',  color: '#3348d1' },
   { key: 'twist', back: null,   label: 'Twist',   color: '#8a5cf5', secret: true }, // stays face-down until the twist step
 ];
 
@@ -220,7 +221,7 @@ function timeLeft() { return max(0, timerEnd - millis()); }
  * Runs every frame: draws the background and the current scene, then the My cards overlay and any fade.
  */
 function draw() {
-  u = letrain(height > width ? width / 32 : min(width / 70, height / 38), 8, 34) * (min(width, height) >= 600 ? UI_SCALE_LARGE : UI_SCALE_SMALL);
+  u = constrain(height > width ? width / 32 : min(width / 70, height / 38), 8, 34) * (min(width, height) >= 600 ? UI_SCALE_LARGE : UI_SCALE_SMALL);
   hot = [];
   rectMode(CENTER); imageMode(CENTER);
   background(0);
@@ -618,7 +619,7 @@ function drawFan() {
   para('Tap any card to reveal it.', width / 2, height * 0.17, width * 0.9, height * 0.06, 1.15 * u, SUBTEXT_COLOR);
   let n = min(width > height * 1.05 ? CONFIG.fanSize : 6, deck.length);
   let { slots, cw } = fanSlots(n);
-  let e = easeOutCubic(letrain((millis() - fanT0) / 500, 0, 1));
+  let e = easeOutCubic(constrain((millis() - fanT0) / 500, 0, 1));
   let from = deckLayout()[fanCat];
   let hover = -1;
   if (e > 0.95) for (let i = n - 1; i >= 0; i--) if (inCard(mouseX, mouseY, slots[i], cw)) { hover = i; break; }
@@ -649,13 +650,13 @@ function drawReveal() {
   noStroke(); fill(0, 0, 0, 240); rect(width / 2, height / 2, width, height);
   let k = pick, cat = k.cat, t = (millis() - k.t0) / 1500;
   let fw = bigCardWidth(), fx = width / 2, fy = height * 0.44;
-  let m = easeInOut(letrain(t / 0.3, 0, 1));
+  let m = easeInOut(constrain(t / 0.3, 0, 1));
   let x = lerp(k.x0, fx, m), y = lerp(k.y0, fy, m), w = lerp(k.w0, fw, m), ang = lerp(k.a0, 0, m);
   if (cat.secret) {
     let wob = t > 0.35 ? sin(millis() / 90) * 0.025 * max(0, 1 - (t - 0.35) * 1.5) : 0;
     cardBack(x, y, w, { tint: cat.color, angle: ang + wob });
   } else {
-    flipCard(k.card, x, y, w, letrain((t - 0.3) / 0.4, 0, 1), { angle: ang });
+    flipCard(k.card, x, y, w, constrain((t - 0.3) / 0.4, 0, 1), { angle: ang });
   }
   if (t > 0.8) {
     let ty = fy + fw * CARD_RATIO / 2 + 3.2 * u;
@@ -743,7 +744,7 @@ function sceneTwist() {
     cardBack(fx, fy + sin(millis() / 400) * 4, fw, { tint: cat.color });
     button('Reveal my twist', width / 2, height * 0.88, () => { twistT0 = millis(); players[cur].twistSeen = true; sub = 'shown'; }, { color: cat.color,  });
   } else {
-    let f = letrain((millis() - twistT0) / 900, 0, 1);
+    let f = constrain((millis() - twistT0) / 900, 0, 1);
     flipCard(card, fx, fy, fw, easeInOut(f));
     if (f >= 1) {
       button('Hide and continue', width / 2, height * 0.9, () => {
